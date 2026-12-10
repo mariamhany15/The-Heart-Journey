@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172d29">
+<title>رحلة القلب | THE HEART JOURNEY</title>
+<style>
+:root{--forest:#172d29;--green:#29483e;--gold:#d5b779;--cream:#f8f4e9;--paper:#fffdf8;--ink:#28352f;--muted:#718078;--line:#e7dfce;--sage:#e7eee2;--rose:#f3e5df;--shadow:0 15px 40px #1b30251a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{min-height:360px;padding:40px 18px 55px;text-align:center;color:white;background:radial-gradient(ellipse at 50% 120%,#b48b4d55,transparent 45%),linear-gradient(145deg,#10231e,#315244);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 22%,#e6ca8b33 0 2px,transparent 3px),radial-gradient(circle at 82% 33%,#e6ca8b33 0 2px,transparent 3px);background-size:80px 80px;pointer-events:none}
+.path-art{font-size:clamp(4rem,12vw,7rem);line-height:1;margin:10px auto 5px;filter:drop-shadow(0 0 22px #e5c98799)}
+.eyebrow{direction:ltr;letter-spacing:4px;color:#e3c98e;font-size:.78rem;font-weight:bold}.hero h1{direction:ltr;font:clamp(2.4rem,8vw,5rem)/1 Georgia,serif;margin:14px 0 8px;color:#fff}.hero h2{font-size:1.4rem;margin:0;color:#f4e9d2}.hero p{color:#d9e1d8;margin:10px 0}.verse{display:inline-block;border:1px solid #d5b77988;border-radius:30px;padding:7px 17px;color:#f4e2b9;margin-top:12px}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 70px}.intro{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px 22px;box-shadow:var(--shadow);margin-top:-34px;position:relative}
+.intro h2{margin:0;color:var(--forest)}.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;margin-top:13px}.goal{background:#f0f0e7;border-radius:13px;padding:10px 12px;font-size:.92rem}
+.progress{margin:23px 0 14px}.progressline{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}.track{height:9px;background:#e8e0d1;border-radius:20px;overflow:hidden;margin-top:7px}.track span{height:100%;display:block;width:0;background:linear-gradient(90deg,#829d82,var(--gold));transition:width .3s}
+.stage-map{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0 20px}.stage-tile{border:1px solid var(--line);border-radius:15px;background:#fff;padding:12px 8px;text-align:center;color:var(--muted);position:relative}.stage-tile strong{display:block;direction:ltr;font:1rem Georgia;color:var(--forest)}.stage-tile small{display:block;font-size:.77rem}.stage-tile.active{background:var(--forest);border-color:var(--forest);color:#fff}.stage-tile.active strong{color:var(--gold)}.stage-tile.done{background:#e7eee2;border-color:#b6c8b1;color:var(--forest)}.stage-tile.locked{opacity:.58}.lock{font-size:.8rem}
+.panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:clamp(17px,4vw,30px);box-shadow:var(--shadow);margin-bottom:16px}.panel.active{display:block;animation:appear .3s}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.head{display:flex;gap:13px;align-items:center;margin-bottom:17px}.num{width:53px;height:53px;flex:none;border-radius:17px;background:var(--forest);color:var(--gold);display:grid;place-items:center;font:1.2rem Georgia;direction:ltr}.head h2{margin:0;color:var(--forest);direction:ltr;font:clamp(1.3rem,4vw,1.9rem) Georgia}.head p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+h3{color:var(--forest);margin:22px 0 8px;font-size:1.13rem}p{margin:7px 0}.lead-question{background:#f4ecda;border-right:4px solid var(--gold);padding:14px 16px;border-radius:13px;margin:14px 0}.lead-question b{display:block;color:#84652f;font-size:.75rem;direction:ltr;letter-spacing:1px}
+details{background:#edf2e9;border:1px solid #dce6d8;border-radius:14px;padding:13px 15px;margin:11px 0}summary{cursor:pointer;color:var(--forest);font-weight:bold}details p{margin:10px 0 0}
+.ref{display:inline-block;direction:ltr;border-radius:20px;background:#f0e8d7;color:#765d2f;padding:1px 9px;font-size:.78rem;font-weight:bold;margin:2px 3px}
+.note{border-right:3px solid #b6a16f;background:#faf6ec;padding:11px 14px;border-radius:10px;font-size:.91rem;margin:12px 0}.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:11px}.info{border:1px solid var(--line);background:#faf8f1;border-radius:15px;padding:13px}.info b{color:var(--forest)}.info .en{direction:ltr;text-align:left;font:1rem Georgia;color:#9c7b3e}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:13px}.person{border:1px solid var(--line);background:white;border-radius:17px;padding:10px;text-align:center;transition:.2s}.person:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.person .portrait{height:120px;background:var(--bg,#e9eadf);border-radius:12px;display:grid;place-items:center;overflow:hidden}.person svg{width:100%;height:100%;max-width:145px}.person strong{display:block;direction:ltr;font: bold 1rem Georgia;color:var(--forest);margin-top:6px}.person small{color:var(--muted)}.person button{border:0;border-radius:22px;background:var(--forest);color:#fff;padding:6px 13px;margin-top:7px;font-size:.83rem}
+.detail{display:none;border:1px solid #d8c59b;background:#fffaf0;border-radius:18px;padding:16px;margin-top:15px}.detail.show{display:block;animation:appear .25s}.detailtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.detailtop h3{direction:ltr;margin:0;font:1.3rem Georgia}.x{border:0;background:#eee7d8;border-radius:50%;width:33px;height:33px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.pill{border:1px solid var(--line);border-radius:22px;background:#fff;padding:7px 13px;color:var(--forest)}.pill.active{background:var(--forest);color:white}
+.quiz{border:1px solid var(--line);border-radius:16px;padding:15px;margin:13px 0;background:#fff}.options{display:grid;gap:8px;margin-top:10px}.option{border:1px solid var(--line);border-radius:11px;padding:10px 12px;text-align:right;background:#faf9f4}.option.correct{background:#e7f1e5;border-color:#91ad8c}.option.wrong{background:#f7e9e4;border-color:#c99b8e}.option:disabled{cursor:default}.feedback{font-weight:bold;min-height:25px;margin-top:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center;margin:9px 0}.match select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;background:#fff}
+.evidence{border:1px dashed #b49b62;background:#fbf5e7;border-radius:14px;padding:13px;margin:15px 0}.evidence strong{color:#87682e;direction:ltr;display:block;font-size:.78rem;letter-spacing:1px}
+.actions{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:26px;background:var(--forest);color:white;padding:10px 20px;font-weight:bold}.btn.alt{background:#e9e4d8;color:var(--forest)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.treasure{background:linear-gradient(145deg,#172d29,#345344);border-radius:20px;color:white;padding:22px;text-align:center}.treasure .chest{font-size:4rem}.treasure h2{color:#e3c98e}.treasure p{color:#e2e9df}
+.commit{display:grid;gap:9px}.commit input,.commit textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit}.commit textarea{min-height:72px}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px}
+@media(max-width:570px){.stage-map{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.match{grid-template-columns:1fr}.hero{min-height:315px}}
+@media print{.hero,.stage-map,.progress,.actions,button{display:none!important}.panel{display:block!important;box-shadow:none;break-inside:avoid}.wrap{padding:0}.intro{margin:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="eyebrow">A BIBLICAL DISCOVERY GAME</div>
+ <div class="path-art">✧　🌙　✧</div>
+ <h1>THE HEART JOURNEY</h1>
+ <h2>رحلة القلب</h2>
+ <p>Every question leads to a discovery.</p>
+ <div class="verse">«قَدِّسُوا صَوْمًا. نَادُوا بِاعْتِكَافٍ» — يوئيل 1:14</div>
+</header>
+<main class="wrap">
+<section class="intro">
+ <h2>ابدأي الرحلة</h2>
+ <p>أربع مراحل، كل مرحلة بتتفتح لما تخلصي اللي قبلها. في كل مرحلة هتكتشفي دليل، واجمعي الأدلة الأربعة علشان تفتحي الكنز.</p>
+ <div class="intro-grid">
+  <div class="goal">✦ نعرف هدف الصوم وحكمته في حياتنا.</div>
+  <div class="goal">✦ نفهم أهمية الصوم وعمله فينا.</div>
+  <div class="goal">✦ نتدرب على ممارسة الصوم بالمعنى الروحي.</div>
+ </div>
+</section>
+<div class="progress"><div class="progressline"><span id="progressText">لسه الرحلة بتبدأ</span><span id="progressPct">0 / 4 أدلة</span></div><div class="track"><span id="progressBar"></span></div></div>
+<nav class="stage-map">
+ <button class="stage-tile active" data-stage="0"><strong>STAGE 01</strong><small>Why do we fast?</small><small>دوري هنا! يلا نبدأ</small></button>
+ <button class="stage-tile locked" data-stage="1"><strong>STAGE 02</strong><small>How do we fast?</small><small class="lock">مقفولة 🔒</small></button>
+ <button class="stage-tile locked" data-stage="2"><strong>STAGE 03</strong><small>Accepted fasting</small><small class="lock">مقفولة 🔒</small></button>
+ <button class="stage-tile locked" data-stage="3"><strong>STAGE 04</strong><small>Fruits of fasting</small><small class="lock">مقفولة 🔒</small></button>
+</nav>
+
+<section class="panel active" id="stage0">
+ <div class="head"><div class="num">01</div><div><h2>WHY DO WE FAST?</h2><p>إحنا ليه بنصوم؟</p></div></div>
+ <div class="lead-question"><b>THE FIRST MYSTERY</b>تفتكروا إيه أول وصية ربنا اداها لآدم؟ وليه كانت مرتبطة بالامتناع عن الأكل من شجرة معينة؟</div>
+ <details><summary>افتحوا الكتاب المقدس واكتشفوا</summary><p>اقرأوا <span class="ref">تكوين 2:16-17</span>. أعطى الله آدم وصية بالامتناع عن الأكل من شجرة معرفة الخير والشر. الصوم أقدم وصية في فكرة الامتناع والطاعة، وده يخلينا نسأل: لو مفيش حكمة للصوم، ليه ربنا أعطى الوصية دي؟</p></details>
+ <h3>الصوم وصية وهبة من الله</h3>
+ <p>الله خلقنا من جسد وروح، وهو يعرف أننا محتاجون إلى الصوم، وأنه لازم لحياتنا الروحية ومنفعتها ونمونا الروحي وأبديتنا. لذلك منحنا أن نعرف الصوم ونمارسه وأوصانا به كأب حنون. الصوم مش مجرد وصية، لكنه كمان هبة إلهية ونعمة وبركة.</p>
+ <div class="note">القديس أغسطينوس: «إن أردت أن تطير صلواتك مرتفعة إلى السماء، هب لها جناحين، هما الصوم والصدقة».</div>
+ <h3>THE FASTING GALLERY — مين صام وليه؟</h3>
+ <p>منذ بداية الخليقة وحتى الآن، ناس كتير صاموا، لكن مش كلهم صاموا لنفس السبب. اضغطي على كل شخصية، واقرئي قصتها والشاهد، وبعدها ناقشوا: ليه صامت؟</p>
+ <div class="tabs"><button class="pill active" onclick="filterPeople('all',this)">الكل</button><button class="pill" onclick="filterPeople('old',this)">العهد القديم</button><button class="pill" onclick="filterPeople('new',this)">العهد الجديد</button><button class="pill" onclick="filterPeople('other',this)">شواهد أخرى</button></div>
+ <div class="gallery" id="gallery"></div>
+ <div class="detail" id="personDetail" aria-live="polite">
+  <div class="detailtop"><h3 id="personName"></h3><button class="x" onclick="closePerson()">×</button></div>
+  <p><span class="ref" id="personEra"></span><span class="ref" id="personRef"></span></p>
+  <p id="personStory"></p><div class="note"><b>WHY DID THEY FAST?</b><br><span id="personWhy"></span></div>
+  <b>سؤال للمناقشة:</b><p id="personQuestion"></p>
+ </div>
+ <h3>مش الأفراد بس — شعوب كمان صامت</h3>
+ <div class="cardgrid">
+  <div class="info"><b>الشعب في أيام أستير</b><p>صام اليهود وطلبوا النجاة والرحمة.</p><span class="ref">أستير 4:15-16</span></div>
+  <div class="info"><b>الشعب في أيام نحميا</b><p>اجتمعوا بالصوم والاعتراف والصلاة.</p><span class="ref">نحميا 9:1-3</span></div>
+  <div class="info"><b>أهل نينوى</b><p>آمنوا بالله ونادوا بصوم ورجعوا عن طريقهم الشرير.</p><span class="ref">يونان 3:5-10</span></div>
+ </div>
+ <h3>اختاري السبب المناسب — MATCH THE PURPOSE</h3>
+ <p>وصّلي كل شخصية بالسبب اللي صامت عشانه.</p>
+ <div class="quiz" id="matching">
+  <div class="match"><b>داود</b><select data-answer="لأجل ابنه المريض"><option value="">اختاري السبب</option><option>لأجل ابنه المريض</option><option>طلبًا لمشيئة الله</option><option>عند خراب أورشليم</option></select></div>
+  <div class="match"><b>دانيال</b><select data-answer="طلبًا لمشيئة الله"><option value="">اختاري السبب</option><option>لأجل ابنه المريض</option><option>طلبًا لمشيئة الله</option><option>عند خراب أورشليم</option></select></div>
+  <div class="match"><b>نحميا</b><select data-answer="عند خراب أورشليم"><option value="">اختاري السبب</option><option>لأجل ابنه المريض</option><option>طلبًا لمشيئة الله</option><option>عند خراب أورشليم</option></select></div>
+  <button class="btn" onclick="checkMatch()">تحققي من الإجابات</button><div class="feedback" id="matchFeedback"></div>
+ </div>
+ <h3>شواهد تكمّل الصورة</h3>
+ <div class="cardgrid">
+  <div class="info"><b>كرنيليوس</b><p>يذكر الدرس صومه. النص الكتابي يذكر أنه كان تقيًا يصلي ويصنع صدقات، وأرسل الله إليه بطرس.</p><span class="ref">أعمال 10:1-6</span></div>
+  <div class="info"><b>بطرس</b><p>كان يصلي وجاع واشتهى أن يأكل، ثم رأى الرؤيا الخاصة بقبول الأمم.</p><span class="ref">أعمال 10:9-16</span><p class="note">ملحوظة: النص يذكر الجوع والرؤيا، لكنه لا يقول صراحة إن بطرس كان صائمًا.</p></div>
+  <div class="info"><b>داريوس الملك</b><p>بات صائمًا ولم يؤتَ قدامه بسراريه، بحسب النص المذكور في الدرس.</p><span class="ref">دانيال 6:18</span></div>
+ </div>
+ <div class="evidence"><strong> EVIDENCE 01 · PURPOSE</strong>نصوم لأنه أمر إلهي، وللتوبة، ولأجل الآخرين، وفي بداية عمل أو خدمة أو تجربة، ولنعرف مشيئة الله، ولنضبط الجسد، ومع الصلاة وطلب معونة الله.</div>
+ <div class="actions"><span></span><button class="btn" onclick="completeStage(0)">جمعت الدليل الأول — افتحي المرحلة الثانية ←</button></div>
+</section>
+
+<section class="panel" id="stage1">
+ <div class="head"><div class="num">02</div><div><h2>HOW DO WE FAST?</h2><p>إزاي بنصوم؟</p></div></div>
+ <div class="lead-question"><b>THE BIG QUESTION</b>هل ممكن أكون صايمة عن الأكل، لكن قلبي مليان غضب أو غيبة أو خصام؟ هل كده أنا صايمة صح؟</div>
+ <details><summary>افتحي الاكتشاف</summary><p>الصوم الحقيقي هو عمل روحي داخل القلب أولًا، وعمل الجسد في الصوم هو تمهيد لعمل الروح.</p></details>
+ <h3>الصوم مش مجرد فضيلة للجسد</h3>
+ <p>لو قصرنا تعريف الصوم على إذلال الجسد بالجوع والامتناع عما يشتهيه، نكون أخذنا سلبياته وتركنا عمله الإيجابي الروحي. الصوم ليس تجويع الجسد، بل تسامي الجسد. هو فترة روحية يقضيها الجسد والروح معًا في عمل روحي. ليس جوعًا للجسد فقط، بل غذاء للروح.</p>
+ <h3>الهدف الحقيقي للصوم</h3>
+ <p>نحن نصوم من أجل محبتنا لله. لا نصوم لمجرد أن الطقس في الكنيسة هكذا، ولا لكي نُذل الجسد أو يرضى الإنسان عن نفسه. نريد أن تكون أرواحنا ملتصقة بالله، وألا تكون أجسادنا عائقًا في طريق الروح؛ لذلك نخضعها حتى تتمشى مع الله في عملها.</p>
+ <div class="cardgrid">
+  <div class="info"><b>الاعتكاف</b><p>فرصة للصلاة والقراءة الروحية والتأمل.</p></div>
+  <div class="info"><b>ضبط الإرادة</b><p>الصوم يساعدنا على ضبط الإرادة والرغبات.</p></div>
+  <div class="info"><b>محبة الله</b><p>نصوم لأننا نحب الله ونريد أن تكون أرواحنا ملتصقة به.</p></div>
+ </div>
+ <h3>علاقة الله بالصوم</h3>
+ <div class="lead-question">يسأل الدرس: ما الذي أخذه الله من صومك؟ وما الذي أخذته أنت من الله؟ ماذا أعطيت الله في صومك، وماذا أعطاك؟ هل كانت فترة غير عادية في حياتك، أيامًا مقدسة شعرت فيها بيقظة روحية تدعوك أن تذوق وتنظر ما أطيب الرب؟</div>
+ <p>قد يظن البعض أن الصوم مجرد علاقة بين الإنسان والطعام، لكن الله هو طرف أساسي في الصوم. اسألي نفسك: هل خصصتِ وقتًا لله؟ وهل اقترب قلبك منه؟</p>
+ <div class="quiz"><b>اختاري التصرف اللي يعبّر عن الصوم الروحي:</b><div class="options">
+  <button class="option" onclick="choose(this,false,'الامتناع وحده لا يعبّر عن كل هدف الصوم.')">أمتنع عن الطعام فقط، من غير صلاة أو تغيير.</button>
+  <button class="option" onclick="choose(this,true,'صحيح! صوم الجسد يصاحبه عمل روحي داخل القلب.')">أصوم وأخصص وقتًا للصلاة والقراءة وأجاهد في تغيير قلبي.</button>
+  <button class="option" onclick="choose(this,false,'الصوم ليس للمقارنة أو التفاخر.')">أصوم علشان أحس إني أفضل من غيري.</button>
+ </div><div class="feedback"></div></div>
+ <div class="evidence"><strong>EVIDENCE 02 · CHANGE</strong>الصوم الحقيقي يبدأ من القلب؛ الجسد يساعد الروح، والاعتكاف يفتح وقتًا للصلاة والقراءة والتأمل، والصوم يعلّمنا ضبط الإرادة والرغبات.</div>
+ <div class="actions"><button class="btn alt" onclick="goStage(0)">→ ارجعي للمرحلة الأولى</button><button class="btn" onclick="completeStage(1)">جمعت الدليل الثاني — افتحي المرحلة الثالثة ←</button></div>
+</section>
+
+<section class="panel" id="stage2">
+ <div class="head"><div class="num">03</div><div><h2>ACCEPTED FASTING</h2><p>الصوم المقبول</p></div></div>
+ <div class="lead-question"><b>THE MYSTERY</b>هل كل صوم ربنا بيقبله؟ وهل مجرد الامتناع عن الأكل معناه إننا بنقدم صوم يرضي ربنا؟</div>
+ <p>تعالوا نقرأ <span class="ref">إشعياء 58:3-5</span> ونكتشف الفرق بين نوعين من الصوم.</p>
+ <h3>THE REJECTED FAST — ملامح الصوم غير المقبول</h3>
+ <div class="cardgrid">
+  <div class="info"><b>01 · البحث عن المسرات</b><p>«في صومكم توجدون مسرة»: لا يوجد اعتكاف أو تغيير في نظام اليوم، لكن الشخص يبحث عن المسرات والمبهجات ويدّعي أنه صائم.</p></div>
+  <div class="info"><b>02 · الانشغال بالأعمال</b><p>«وبكل أشغالكم تسخرون»: لا يعطي الشخص الرب وقتًا، وينشغل بأعماله، أو يسخر آخرين للعمل ولا يعطيهم راحة. نسأل: ما الأمور التي تشغلنا وتعوقنا عن الصوم؟</p></div>
+  <div class="info"><b>03 · الخصومة والنزاع</b><p>«ها أنكم للخصومة والنزاع تصومون»: كيف نطلب بركات الصوم ونحن نعيش في خصومة ونزاع؟</p></div>
+  <div class="info"><b>04 · مظهر بلا تغيير</b><p>«لستم تصومون كما اليوم لتسميع صوتكم في العلاء»: الصوم لم يكن له تأثير في حياتك؛ فهل هذا صوم يختاره الله؟</p></div>
+ </div>
+ <div class="lead-question">هل يمكن أن نخدع الله بسلوكيات ظاهرية نحاول بها أن نذلل أنفسنا كمظهر فقط؟</div>
+ <h3>THE ACCEPTED FAST — ملامح الصوم المقبول</h3>
+ <p>نكمل القراءة في <span class="ref">إشعياء 58:6-7</span>. افتحي كل بطاقة واقرئي معناها.</p>
+ <div class="cardgrid">
+  <div class="info"><div class="en">01 · HUMILITY</div><b>الأسلة</b><p>صورة للانحناء والشعور بالضعف أمام الله.</p></div>
+  <div class="info"><div class="en">02 · REPENTANCE</div><b>حل قيود الشر</b><p>القيود التي قيد بها الإنسان نفسه بالخطايا؛ أي تقديم توبة.</p></div>
+  <div class="info"><div class="en">03 · MERCY</div><b>فك عقد النير</b><p>النير شيء يوضع على الثور أثناء دوران الساقية، وهو رمز للعبودية وتقييد الحرية. والمعنى في الدرس هو الرحمة بالآخرين، وترك مطالبة الدين ورد الرهن، ومساعدة الآخرين على التخلص من عبوديتهم.</p></div>
+  <div class="info"><div class="en">04 · FREEDOM</div><b>إطلاق المسحوقين أحرارًا</b><p>مساعدة الآخرين على التوبة والتحرر.</p></div>
+  <div class="info"><div class="en">05 · GENEROSITY</div><b>تكسر للجائع خبزك</b><p>لا بد أن يقترن الصوم بعمل رحمة مع من يحتاج.</p></div>
+  <div class="info"><div class="en">06 · HOSPITALITY</div><b>تدخل المساكين التائهين إلى بيتك</b><p>ليس فقط أن تعطي الجائع خبزًا، بل أن تدخله بيتك وتشعره بحبك؛ المطلوب مشاعر الحب التي تحمل السلوك.</p></div>
+  <div class="info"><div class="en">07 · LOVE</div><b>إذا رأيت عريانًا أن تكسوه</b><p>«لحمك» في شرح الدرس إشارة إلى أقربائك، وأننا كلنا جسد المسيح، يجمعنا الحب.</p></div>
+  <div class="info"><div class="en">08 · KINDNESS</div><b>نزع الإيماء بالإصبع</b><p>الإيماء بالإصبع إشارة للاحتقار؛ والمطلوب نزع الكبرياء وكلام الإثم والمؤامرات الشريرة.</p></div>
+ </div>
+ <h3>QUEST — اختاري الصوم المقبول</h3>
+ <div class="quiz"><b>واحدة صايمة، لكنها بتخاصم صاحبتها وبتحتقر المحتاج. إيه اللي محتاجة تغيّره؟</b><div class="options">
+  <button class="option" onclick="choose(this,false,'المظهر الخارجي وحده مش كفاية.')">تهتم بالمظهر الخارجي فقط.</button>
+  <button class="option" onclick="choose(this,true,'صحيح! الصوم المقبول يظهر في التوبة والرحمة وترك الخصام.')">تتوب، وتترك الخصام، وتتعامل بمحبة ورحمة.</button>
+  <button class="option" onclick="choose(this,false,'الانشغال وحده لا يحقق هدف الصوم.')">تفضل مشغولة طول اليوم من غير وقت لله.</button>
+ </div><div class="feedback"></div></div>
+ <div class="evidence"><strong>EVIDENCE 03 · LOVE</strong>الصوم المقبول هو توبة وتواضع ورحمة: فك قيود الشر، مساعدة المظلوم والمحتاج، استقبال التائه، كسوة العريان، وترك الاحتقار والكبرياء والكلام الشرير.</div>
+ <div class="actions"><button class="btn alt" onclick="goStage(1)">→ ارجعي للمرحلة الثانية</button><button class="btn" onclick="completeStage(2)">جمعت الدليل الثالث — افتحي المرحلة الرابعة ←</button></div>
+</section>
+
+<section class="panel" id="stage3">
+ <div class="head"><div class="num">04</div><div><h2>FRUITS OF FASTING</h2><p>بركات الصوم في حياتنا</p></div></div>
+ <div class="lead-question"><b>THE FINAL DISCOVERY</b>لو صمت بقلب صادق وبالطريقة اللي ربنا عايزها، إيه اللي المفروض يتغير في حياتي؟</div>
+ <p>نكمل قراءة <span class="ref">إشعياء 58:8-12</span> ونستخرج بركات الصوم من النص.</p>
+ <div class="cardgrid">
+  <div class="info"><div class="en">01 · LIGHT</div><b>ينفجر مثل الصبح نورك</b><p>لأنك سموت بجسدك واقتربت من الله، تأخذ من نوره ويشعر الناس بأنك نور يضيء حياتهم. اتحادنا بالله يظهر نوره فينا.</p></div>
+  <div class="info"><div class="en">02 · HEALING</div><b>تنبت صحتك سريعًا</b><p>ويذكر الدرس أيضًا «ينشط عظامك»، ويربط ذلك بوعد الله بالصحة والنشاط، وبقصة دانيال.</p></div>
+  <div class="info"><div class="en">03 · RIGHTEOUSNESS</div><b>يسير برك أمامك ومجد الرب يجمع ساقتك</b><p>البر يسير أمام الإنسان ومجد الرب يحميه ويجمعه.</p></div>
+  <div class="info"><div class="en">04 · GUIDANCE</div><b>ويهديك الرب على الدوام</b><p>الله يصبح قائدًا لحياتك؛ يقود المسيرة ويحمي الضعفاء والعاجزين فيها.</p></div>
+  <div class="info"><div class="en">05 · ANSWERED PRAYER</div><b>تدعو فيجيبك، تستغيث فيقول هنذا</b><p>الله يسمع صلواتنا ويستجيب لطلبتنا بحسب مشيئته.</p></div>
+  <div class="info"><div class="en">06 · INNER SATISFACTION</div><b>يشبع في الجدوب نفسك</b><p>الجدوب هي القفار، إشارة إلى أوقات اليأس والضيق. يعطي الله الشبع الداخلي، وينعكس على حياتنا.</p></div>
+  <div class="info"><div class="en">07 · A SOURCE OF BLESSING</div><b>تصير كجنة ريا وكنبع مياه دائم</b><p>لأنك متصل بمصدر الحياة ونبع المياه والبركة.</p></div>
+ </div>
+ <h3>THE BUILDER — مرمم الثغرة ومرجع المسالك</h3>
+ <p>يقول إشعياء 58:12 إنهم يسمونك «مرمم الثغرة مرجع المسالك للسكنى».</p>
+ <div class="note">المعنى في الدرس: تعيد الحياة للأماكن الخربة وللنفوس التي سباها الشر، وتكون شريكًا لله في بناء حياة الآخرين المنهدمة.</div>
+ <div class="lead-question">تخيلي إن عندك صديقة محبطة أو شخص محتاج مساعدة. إزاي تكوني سبب بناء ليه بدل ما تحكمي عليه؟</div>
+ <div class="evidence"><strong>EVIDENCE 04 · FRUITS</strong>الصوم يثمر نورًا وشفاءً وبرًا وإرشادًا واستجابة للصلاة وشبعًا داخليًا، ويجعلنا نبع بركة وسببًا في بناء حياة الآخرين.</div>
+ <div class="actions"><button class="btn alt" onclick="goStage(2)">→ ارجعي للمرحلة الثالثة</button><button class="btn" onclick="completeStage(3)">جمعت الأدلة الأربعة — افتحي الكنز ✦</button></div>
+</section>
+
+<section class="panel" id="treasure">
+ <div class="treasure"><div class="chest">🗝️ ✨</div><h2>FINAL DISCOVERY</h2><h3 style="color:white">اكتشفنا سر الرحلة!</h3><p>الصوم مش مجرد امتناع عن الأكل. هو رحلة تبدأ بالقرب من ربنا، وتظهر في تغيير القلب، وتثمر محبة ورحمة وحياة جديدة.</p><p><b>THE HEART JOURNEY IS COMPLETE.</b></p></div>
+ <h3>MY PERSONAL FASTING QUEST — تدريبات خاصة بالصوم</h3>
+ <p>مادام الصوم فترة روحية مقدسة وهدفها النمو الروحي، يليق بنا أن نضع أمامنا تدريبات روحية.</p>
+ <div class="cardgrid">
+  <div class="info"><b>التوبة</b><p>ركزي على نقطة ضعف أو خطية معينة، وتدربي على ترك عادة أو خطية مثل الغضب أو الإدانة.</p></div>
+  <div class="info"><b>آيات كتابية</b><p>اختاري آيات خاصة بالخطية التي تجاهدين من أجلها، وضعيها أمامك لتتليها باستمرار.</p></div>
+  <div class="info"><b>الصلاة والجهاد</b><p>اجعلي نقطة الضعف موضوع صلواتك وجهادك خلال فترة الصوم.</p></div>
+ </div>
+ <h3>اكتبي تدريبك الشخصي</h3>
+ <div class="commit">
+  <label>نقطة الضعف أو الخطية التي أريد أن أجاهد ضدها</label><input id="weakness" placeholder="مثلاً: الغضب أو الإدانة">
+  <label>آية كتابية أضعها أمامي</label><textarea id="verseInput" placeholder="اكتبي الآية أو مرجعها"></textarea>
+  <label>التدريب الذي سألتزم به</label><textarea id="practice" placeholder="اكتبي خطوة عملية للصوم"></textarea>
+  <button class="btn" onclick="downloadCommitment()">احفظي تعهدي</button><div id="saveMessage" class="feedback"></div>
+ </div>
+ <div class="note"><b>صلاة:</b> يا رب نجّيني من هذه الخطية. أنا معترفة بأنني ضعيفة في هذه النقطة بالذات، ولن أنتصر عليها بدون معونتك. لا أريد أن ينتهي هذا الصوم قبل أن أبدأ في ترك هذه الخطية من حياتي.</div>
+ <div class="actions"><button class="btn alt" onclick="goStage(3)">→ ارجعي للبركات</button><button class="btn" onclick="window.print()">اطبعي الدرس</button></div>
+</section>
+</main>
+<footer>THE HEART JOURNEY · رحلة القلب<br>الصوم — دي حكاية قلب مش حكاية أكل</footer>
+<script>
+const people=[
+ {n:"DAVID",era:"OLD TESTAMENT · العهد القديم",ref:"2 صموئيل 12:16-23",kind:"old",type:"king",story:"عندما مرض الطفل، طلب داود إلى الله من أجله، وصام واضطجع على الأرض. وبعد وفاة الطفل قام واغتسل وأكل.",why:"صام لأجل ابنه المريض، وطلب رحمة الله.",q:"لأجل مَن كان داود يصوم ويصلي؟"},
+ {n:"DANIEL",era:"OLD TESTAMENT · العهد القديم",ref:"دانيال 9:3؛ 10:2-3",kind:"old",type:"daniel",story:"كان دانيال في السبي، ومع ذلك اتجه إلى الله بالصلاة والطلبة والصوم، وفي وقت آخر ناح ثلاثة أسابيع ولم يأكل أطايب.",why:"صام مع الصلاة وطلب الله، وطلب الفهم ومشيئته.",q:"هل مكان دانيال أو ظروفه منعته من الصلاة والصوم؟"},
+ {n:"HEZEKIAH",era:"OLD TESTAMENT · العهد القديم",ref:"ذُكر في الدرس دون تحديد شاهد",kind:"old",type:"king",story:"يذكر الدرس أن حزقيا صام في وقت ضيق.",why:"صام في وقت ضيق وطلب معونة الله. الدرس لم يحدد مرجعًا تفصيليًا لهذه النقطة.",q:"ماذا نفعل عندما نمر بوقت ضيق؟"},
+ {n:"NEHEMIAH",era:"OLD TESTAMENT · العهد القديم",ref:"نحميا 1:3-4",kind:"old",type:"builder",story:"عندما سمع أن سور أورشليم منهدم وأبوابها محروقة بالنار، جلس وبكى وناح وصام وصلى أمام إله السماء.",why:"صام بسبب حزنه على أورشليم وطلب معونة الله.",q:"ما الخبر الذي جعل نحميا يصوم؟"},
+ {n:"ESTHER",era:"OLD TESTAMENT · العهد القديم",ref:"أستير 4:15-16",kind:"old",type:"queen",story:"طلبت أستير من اليهود أن يجتمعوا ويصوموا من أجلها ثلاثة أيام قبل أن تدخل إلى الملك.",why:"صام الشعب معها طلبًا للنجاة والرحمة في وقت الخطر.",q:"لماذا طلبت أستير من الشعب أن يصوم معها؟"},
+ {n:"JONAH & NINEVEH",era:"OLD TESTAMENT · العهد القديم",ref:"يونان 3:5-10",kind:"old",type:"jonah",story:"أعلن يونان رسالة الله لأهل نينوى. آمن أهل نينوى بالله ونادوا بصوم ولبسوا المسوح ورجعوا عن طريقهم الشرير.",why:"أهل نينوى صاموا في سياق التوبة والرجوع عن الشر وطلب رحمة الله. يونان هو الذي أعلن الرسالة، وأهل نينوى هم الذين صاموا.",q:"هل كان صوم أهل نينوى منفصلًا عن التوبة؟"},
+ {n:"THE PEOPLE IN NEHEMIAH",era:"OLD TESTAMENT · العهد القديم",ref:"نحميا 9:1-3",kind:"old",type:"people",story:"اجتمع بنو إسرائيل بالصوم ولبسوا المسوح، واعترفوا بخطاياهم وخطايا آبائهم.",why:"صام الشعب مع الاعتراف والتوبة والرجوع إلى الله.",q:"ماذا فعل الشعب مع الصوم؟"},
+ {n:"THE PEOPLE IN JOEL",era:"OLD TESTAMENT · العهد القديم",ref:"يوئيل 1:14",kind:"old",type:"prophet",story:"دعا يوئيل إلى تقديس صوم والمناداة باعتكاف وجمع الشيوخ وسكان الأرض.",why:"الصوم هنا نداء إلهي للشعب أن يجتمع ويطلب الرب.",q:"ما الذي طلبه يوئيل من الشعب؟"},
+ {n:"JESUS CHRIST",era:"NEW TESTAMENT · العهد الجديد",ref:"متى 4:1-11",kind:"new",type:"jesus",story:"اقتيد السيد المسيح إلى البرية من الروح ليجرب من إبليس، فصام أربعين نهارًا وأربعين ليلة.",why:"نصوم أيضًا متمثلين بالسيد المسيح.",q:"مَن هو المثال الذي نتمثل به في الصوم؟"},
+ {n:"PAUL & BARNABAS",era:"NEW TESTAMENT · العهد الجديد",ref:"أعمال الرسل 13:2-4",kind:"new",type:"apostles",story:"كانوا يخدمون الرب ويصومون، فقال الروح القدس: افرزوا لي برنابا وشاول للعمل الذي دعوتهما إليه. فصاموا وصلوا ووضعوا عليهما الأيادي.",why:"صاموا ليعرفوا مشيئة الله، وفي بداية عمل وخدمة أرسلهما الله إليها.",q:"ماذا فعلت الكنيسة قبل إرسال برنابا وشاول؟"},
+ {n:"THE APOSTLES",era:"NEW TESTAMENT · العهد الجديد",ref:"أعمال الرسل 14:23",kind:"new",type:"apostles",story:"أقام الرسل قسوسًا في الكنائس، وصلّوا بأصوام واستودعوهم للرب.",why:"الصوم مع الصلاة في خدمة الكنيسة وتثبيت الخدام.",q:"كيف ارتبط الصوم بخدمة الكنيسة؟"},
+ {n:"PETER · DISCOVERY",era:"NEW TESTAMENT · العهد الجديد",ref:"أعمال الرسل 10:9-16",kind:"new",type:"apostles",story:"كان بطرس يصلي على السطح وجاع واشتهى أن يأكل، ثم رأى رؤيا قبول الأمم.",why:"الدرس يذكره ضمن مشاهد الصوم، لكن النص يذكر الجوع والصلاة ولا يقول صراحة إنه كان صائمًا؛ لذلك نعرضه كشاهد مرتبط بالجوع والصلاة والرؤيا لا كحالة صوم مؤكدة.",q:"ما الرسالة التي فهمها بطرس من الرؤيا؟"},
+ {n:"CORNELIUS · DISCOVERY",era:"NEW TESTAMENT · العهد الجديد",ref:"أعمال الرسل 10:1-6",kind:"new",type:"soldier",story:"كرنيليوس قائد المئة كان تقيًا يصلي ويصنع صدقات، وظهر له ملاك وأرشده أن يستدعي بطرس.",why:"الدرس يذكر صومه، لكن النص يصرّح بتقواه وصلواته وصدقاته. نحتفظ بإشارة الدرس مع توضيح ما يقوله الشاهد.",q:"ما الذي يميز حياة كرنيليوس في النص؟"},
+ {n:"DARIUS",era:"OLD TESTAMENT · العهد القديم",ref:"دانيال 6:18",kind:"other",type:"king",story:"بعد أن أُلقي دانيال في جب الأسود، رجع الملك إلى قصره وبات صائمًا ولم يؤتَ قدامه بسراريه.",why:"صام وحزن أثناء تجربة دانيال.",q:"كيف عبّر داريوس عن حزنه واهتمامه بدانيال؟"}
+];
+function avatar(type){
+ const skin="#d8a47c",dark="#49372f",robe="#527064";
+ let hair=dark,cloth=robe,extra="";
+ if(type==="queen"){hair="#382b32";cloth="#8b5c8f";extra='<path d="M47 31 L50 12 L59 25 L68 8 L76 27 L87 12 L89 34" fill="#d6b45f" stroke="#9d793b" stroke-width="3"/><circle cx="68" cy="21" r="4" fill="#f8e5a4"/>'}
+ if(type==="king"){hair="#4a342a";cloth="#6c526f";extra='<path d="M45 33 L51 12 L60 25 L68 7 L77 25 L86 12 L91 34Z" fill="#d4b15e" stroke="#9d793b" stroke-width="3"/>'}
+ if(type==="daniel"){hair="#302b2a";cloth="#617b94";extra='<path d="M49 75 Q68 91 87 75 L85 107 L51 107Z" fill="#b68b4f"/>'}
+ if(type==="builder"){hair="#514038";cloth="#9b7853";extra='<path d="M42 92 L94 92 L94 110 L42 110Z" fill="#b58b58"/>'}
+ if(type==="jonah"){hair="#604331";cloth="#4f7c80";extra='<path d="M18 104 Q68 72 118 104" fill="none" stroke="#6ba5a4" stroke-width="9"/>'}
+ if(type==="jesus"){hair="#68452f";cloth="#eee3ca";extra='<path d="M48 58 Q68 72 88 58 L98 111 L38 111Z" fill="#b35e50"/>'}
+ if(type==="apostles"){hair="#574034";cloth="#63836e";extra='<path d="M42 91 L94 91 L94 110 L42 110Z" fill="#d3b16e"/>'}
+ if(type==="soldier"){hair="#45352e";cloth="#8a6d51";extra='<path d="M44 38 Q68 20 92 38 L87 47 L49 47Z" fill="#b2a18a"/>'}
+ if(type==="prophet"){hair="#574034";cloth="#8d7857";extra='<path d="M38 38 Q68 4 98 38 L91 46 L45 46Z" fill="#c4a46a"/>'}
+ if(type==="people"){hair="#654735";cloth="#8b7860"}
+ return `<svg viewBox="0 0 136 136" role="img" aria-label="رسمة كرتونية لشخصية كتابية"><ellipse cx="68" cy="130" rx="42" ry="5" fill="#000" opacity=".08"/><path d="M27 136 Q29 88 68 86 Q107 88 109 136" fill="${cloth}"/><path d="M45 50 Q42 19 68 18 Q95 18 92 52 L87 72 Q68 94 49 72Z" fill="${skin}"/><path d="M43 49 Q35 12 69 12 Q101 14 94 52 L88 38 Q76 29 62 35 Q51 39 46 56Z" fill="${hair}"/><path d="M48 66 Q68 89 88 66 Q83 102 68 101 Q53 100 48 66Z" fill="${hair}" opacity=".94"/><circle cx="58" cy="55" r="2.2" fill="#352a25"/><circle cx="78" cy="55" r="2.2" fill="#352a25"/><path d="M61 66 Q68 71 75 66" fill="none" stroke="#8c5148" stroke-width="2" stroke-linecap="round"/>${extra}<path d="M27 136 Q37 108 54 105 L68 121 L82 105 Q100 110 109 136" fill="${cloth}"/><path d="M58 92 L68 121 L78 92" fill="#d8c49c" opacity=".8"/></svg>`
+}
+const gallery=document.getElementById('gallery');
+function renderPeople(filter='all'){gallery.innerHTML='';people.forEach((p,i)=>{if(filter!=='all'&&p.kind!==filter)return;let c=document.createElement('article');c.className='person';c.innerHTML=`<div class="portrait" style="--bg:${['#e8eadf','#e9e2d6','#eee4e0','#dfe8e3'][i%4]}">${avatar(p.type)}</div><strong>${p.n}</strong><small>${p.era.split(' · ')[1]}</small><br><button onclick="openPerson(${i})">اضغطي واكتشفي</button>`;gallery.appendChild(c)})}
+function filterPeople(f,b){document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderPeople(f)}
+function openPerson(i){let p=people[i];document.getElementById('personName').textContent=p.n;document.getElementById('personEra').textContent=p.era;document.getElementById('personRef').textContent=p.ref;document.getElementById('personStory').textContent=p.story;document.getElementById('personWhy').textContent=p.why;document.getElementById('personQuestion').textContent=p.q;document.getElementById('personDetail').classList.add('show');document.getElementById('personDetail').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function closePerson(){document.getElementById('personDetail').classList.remove('show')}
+let done=new Set(),current=0;
+function update(){document.getElementById('progressText').textContent=done.size===4?'جمعتي الأدلة الأربعة! الكنز اتفتح':'اجمعي الأدلة الأربعة علشان تفتحي الكنز';document.getElementById('progressPct').textContent=done.size+' / 4 أدلة';document.getElementById('progressBar').style.width=(done.size*25)+'%';document.querySelectorAll('.stage-tile').forEach((t,i)=>{t.classList.toggle('done',done.has(i));t.classList.toggle('active',current===i);t.classList.toggle('locked',i>0&&!done.has(i-1));t.querySelectorAll('small')[1].textContent=done.has(i)?'اكتملت ✓':(i===0?'دوري هنا! يلا نبدأ':i<=done.size?'افتحي المرحلة':'مقفولة 🔒')})}
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:document.querySelector('.stage-map').offsetTop-10,behavior:'smooth'})}
+function goStage(n){if(n>0&&!done.has(n-1)){alert('المرحلة دي لسه مقفولة. اجمعي دليل المرحلة اللي قبلها الأول.');return}current=n;showPanel('stage'+n);update()}
+document.querySelectorAll('.stage-tile').forEach(t=>t.addEventListener('click',()=>goStage(Number(t.dataset.stage))));
+function completeStage(n){done.add(n);update();if(n<3){current=n+1;showPanel('stage'+(n+1));update()}else{showPanel('treasure');current=3;update()}}
+function choose(btn,ok,msg){let box=btn.closest('.quiz');box.querySelectorAll('.option').forEach(b=>b.disabled=true);btn.classList.add(ok?'correct':'wrong');box.querySelector('.feedback').textContent=msg}
+function checkMatch(){let selects=[...document.querySelectorAll('#matching select')],score=0;selects.forEach(s=>{let ok=s.value===s.dataset.answer;s.style.borderColor=ok?'#91ad8c':'#c99b8e';if(ok)score++});document.getElementById('matchFeedback').textContent=`إجابات صحيحة: ${score} من 3. ${score===3?'ممتاز!':'راجعي معرض الشخصيات وحاولي تاني.'}`}
+function downloadCommitment(){let w=document.getElementById('weakness').value.trim(),v=document.getElementById('verseInput').value.trim(),p=document.getElementById('practice').value.trim();if(!w||!p){document.getElementById('saveMessage').textContent='اكتبي نقطة الضعف والتدريب العملي الأول.';return}let blob=new Blob([`تعهد رحلة القلب\nنقطة الضعف: ${w}\nالآية: ${v}\nالتدريب: ${p}`],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-heart-journey-commitment.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('saveMessage').textContent='تم تجهيز ملف التعهد.'}
+renderPeople();update();
+</script>
+</body>
+</html>
