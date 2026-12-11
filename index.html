@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#172d29">
-<title>رحلة القلب | THE HEART JOURNEY</title>
+<title>THE HEART JOURNEY | رحلة القلب</title>
 <style>
 :root{--forest:#172d29;--green:#29483e;--gold:#d5b779;--cream:#f8f4e9;--paper:#fffdf8;--ink:#28352f;--muted:#718078;--line:#e7dfce;--sage:#e7eee2;--rose:#f3e5df;--shadow:0 15px 40px #1b30251a}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -34,6 +34,23 @@ details{background:#edf2e9;border:1px solid #dce6d8;border-radius:14px;padding:1
 footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px}
 @media(max-width:570px){.stage-map{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.match{grid-template-columns:1fr}.hero{min-height:315px}}
 @media print{.hero,.stage-map,.progress,.actions,button{display:none!important}.panel{display:block!important;box-shadow:none;break-inside:avoid}.wrap{padding:0}.intro{margin:0}}
+
+/* THE HEART JOURNEY — chapter/page experience */
+.page-deck{background:linear-gradient(145deg,#fffefa,#f6f0e3);border:1px solid #e4dac5;border-radius:22px;padding:clamp(17px,3vw,28px);box-shadow:0 12px 30px #263b2c12;min-height:260px;position:relative;overflow:hidden}
+.page-deck:before{content:"";position:absolute;inset:9px;border:1px solid #d8c69e66;border-radius:15px;pointer-events:none}
+.journey-page{position:relative;z-index:1;animation:pageIn .28s ease both}
+@keyframes pageIn{from{opacity:.25;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.page-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;position:relative;z-index:1}
+.page-controls .btn{min-width:112px}.page-count{font-size:.83rem;color:#82765f;font-weight:bold;white-space:nowrap}
+.page-kicker{font-size:.72rem;letter-spacing:2px;color:#9a7b43;font-weight:800;margin-bottom:7px;direction:ltr;text-align:right}
+.ref{cursor:pointer;display:inline-flex;align-items:center;gap:6px;border-bottom:1px dashed #b5965c;padding:1px 3px;color:#81632e;font-weight:700}
+.ref:before{content:"▤";font-size:1rem;color:#9b7840}.ref:hover{background:#f4ead3;border-radius:6px}
+.bible-modal{position:fixed;inset:0;background:#101b18c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.bible-modal.show{display:flex}.bible-sheet{width:min(470px,100%);background:#fffaf0;border:1px solid #d2bd8c;border-radius:20px;padding:25px;box-shadow:0 25px 80px #0007;text-align:center;position:relative}
+.bible-icon{font-size:2.6rem;margin-bottom:6px}.bible-sheet h3{margin:0 0 8px;color:#294438}.bible-sheet p{color:#625c4e}.bible-sheet .btn{margin:6px 4px}
+.stage-map{position:relative}.stage-map:before{content:"YOUR ROADMAP";display:block;grid-column:1/-1;direction:ltr;text-align:center;letter-spacing:3px;font:700 .72rem Georgia;color:#a1844f;margin-bottom:3px}
+@media(max-width:570px){.page-controls .btn{min-width:0;padding:10px 12px}.page-deck{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -205,6 +222,11 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px}
 </section>
 </main>
 <footer>THE HEART JOURNEY · رحلة القلب<br>الصوم — دي حكاية قلب مش حكاية أكل</footer>
+
+<div class="bible-modal" id="bibleModal" role="dialog" aria-modal="true" aria-labelledby="bibleTitle" onclick="if(event.target===this)closeBible()">
+ <div class="bible-sheet"><div class="bible-icon">📖</div><div class="en">OPEN THE BIBLE</div><h3 id="bibleTitle">الشاهد الكتابي</h3><p id="biblePrompt">افتحوا الكتاب المقدس واقرأوا الشاهد معًا، ثم اكتشفوا الرسالة.</p><a class="btn" id="bibleLink" href="#" target="_blank" rel="noopener">افتحي الشاهد للقراءة ↗</a><button class="btn alt" onclick="closeBible()">رجوع للرحلة</button></div>
+</div>
+
 <script>
 const people=[
  {n:"DAVID",era:"OLD TESTAMENT · العهد القديم",ref:"2 صموئيل 12:16-23",kind:"old",type:"king",story:"عندما مرض الطفل، طلب داود إلى الله من أجله، وصام واضطجع على الأرض. وبعد وفاة الطفل قام واغتسل وأكل.",why:"صام لأجل ابنه المريض، وطلب رحمة الله.",q:"لأجل مَن كان داود يصوم ويصلي؟"},
@@ -244,14 +266,42 @@ function openPerson(i){let p=people[i];document.getElementById('personName').tex
 function closePerson(){document.getElementById('personDetail').classList.remove('show')}
 let done=new Set(),current=0;
 function update(){document.getElementById('progressText').textContent=done.size===4?'جمعتي الأدلة الأربعة! الكنز اتفتح':'اجمعي الأدلة الأربعة علشان تفتحي الكنز';document.getElementById('progressPct').textContent=done.size+' / 4 أدلة';document.getElementById('progressBar').style.width=(done.size*25)+'%';document.querySelectorAll('.stage-tile').forEach((t,i)=>{t.classList.toggle('done',done.has(i));t.classList.toggle('active',current===i);t.classList.toggle('locked',i>0&&!done.has(i-1));t.querySelectorAll('small')[1].textContent=done.has(i)?'اكتملت ✓':(i===0?'دوري هنا! يلا نبدأ':i<=done.size?'افتحي المرحلة':'مقفولة 🔒')})}
-function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:document.querySelector('.stage-map').offsetTop-10,behavior:'smooth'})}
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');const n=Number(id.replace('stage',''));if(Number.isInteger(n)&&n>=0&&n<4)updatePageControls(n);window.scrollTo({top:document.querySelector('.stage-map').offsetTop-10,behavior:'smooth'})}
 function goStage(n){if(n>0&&!done.has(n-1)){alert('المرحلة دي لسه مقفولة. اجمعي دليل المرحلة اللي قبلها الأول.');return}current=n;showPanel('stage'+n);update()}
 document.querySelectorAll('.stage-tile').forEach(t=>t.addEventListener('click',()=>goStage(Number(t.dataset.stage))));
 function completeStage(n){done.add(n);update();if(n<3){current=n+1;showPanel('stage'+(n+1));update()}else{showPanel('treasure');current=3;update()}}
 function choose(btn,ok,msg){let box=btn.closest('.quiz');box.querySelectorAll('.option').forEach(b=>b.disabled=true);btn.classList.add(ok?'correct':'wrong');box.querySelector('.feedback').textContent=msg}
 function checkMatch(){let selects=[...document.querySelectorAll('#matching select')],score=0;selects.forEach(s=>{let ok=s.value===s.dataset.answer;s.style.borderColor=ok?'#91ad8c':'#c99b8e';if(ok)score++});document.getElementById('matchFeedback').textContent=`إجابات صحيحة: ${score} من 3. ${score===3?'ممتاز!':'راجعي معرض الشخصيات وحاولي تاني.'}`}
 function downloadCommitment(){let w=document.getElementById('weakness').value.trim(),v=document.getElementById('verseInput').value.trim(),p=document.getElementById('practice').value.trim();if(!w||!p){document.getElementById('saveMessage').textContent='اكتبي نقطة الضعف والتدريب العملي الأول.';return}let blob=new Blob([`تعهد رحلة القلب\nنقطة الضعف: ${w}\nالآية: ${v}\nالتدريب: ${p}`],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-heart-journey-commitment.txt';a.click();URL.revokeObjectURL(a.href);document.getElementById('saveMessage').textContent='تم تجهيز ملف التعهد.'}
-renderPeople();update();
+
+function makeStagePages(){
+ document.querySelectorAll('.panel[id^="stage"]').forEach((panel,stageIndex)=>{
+  if(panel.dataset.paged==='yes')return;
+  const head=panel.querySelector('.head'); if(!head)return;
+  const deck=document.createElement('div');deck.className='page-deck';
+  const nodes=[...panel.children].filter(n=>n!==head);
+  let groups=[],group=[];
+  nodes.forEach(node=>{
+   if(node.matches('h3')&&group.length){groups.push(group);group=[];}
+   group.push(node);
+  }); if(group.length)groups.push(group);
+  groups.forEach((items,i)=>{const page=document.createElement('div');page.className='journey-page';page.dataset.page=i;const kicker=document.createElement('div');kicker.className='page-kicker';kicker.textContent=`STAGE 0${stageIndex+1} · PAGE 0${i+1}`;page.append(kicker);items.forEach(n=>page.append(n));deck.append(page)});
+  const controls=document.createElement('div');controls.className='page-controls';
+  const prev=document.createElement('button');prev.className='btn alt';prev.textContent='← الصفحة السابقة';prev.type='button';prev.onclick=()=>turnPage(stageIndex,-1);
+  const count=document.createElement('span');count.className='page-count';count.id=`pageCount${stageIndex}`;
+  const next=document.createElement('button');next.className='btn';next.textContent='الصفحة التالية ←';next.type='button';next.onclick=()=>turnPage(stageIndex,1);
+  controls.append(prev,count,next);deck.append(controls);panel.append(deck);panel.dataset.paged='yes';panel.dataset.page='0';
+  deck.querySelectorAll('.journey-page').forEach((pg,i)=>pg.hidden=i!==0);updatePageControls(stageIndex);
+ });
+}
+function updatePageControls(stage){const panel=document.getElementById('stage'+stage);if(!panel)return;const pages=[...panel.querySelectorAll('.journey-page')],idx=Number(panel.dataset.page||0);pages.forEach((p,i)=>p.hidden=i!==idx);const count=document.getElementById('pageCount'+stage);if(count)count.textContent=`${idx+1} / ${pages.length}`;const buttons=panel.querySelector('.page-controls').querySelectorAll('button');buttons[0].disabled=idx===0;buttons[1].textContent=idx===pages.length-1?'آخر صفحة':'الصفحة التالية ←';}
+function turnPage(stage,dir){const panel=document.getElementById('stage'+stage),pages=panel.querySelectorAll('.journey-page');let idx=Number(panel.dataset.page||0);idx=Math.max(0,Math.min(pages.length-1,idx+dir));panel.dataset.page=String(idx);updatePageControls(stage);panel.querySelector('.page-deck').scrollIntoView({behavior:'smooth',block:'start'});}
+function openBible(ref){const title=document.getElementById('bibleTitle');title.textContent=ref;document.getElementById('biblePrompt').textContent='افتحوا الكتاب المقدس عند هذا الشاهد. اقرأوا الآيات بصوت واضح، وبعدها جاوبوا: ماذا تكشف لنا عن الصوم والقلب؟';const q=encodeURIComponent(ref);document.getElementById('bibleLink').href='https://www.bible.com/search/bible?q='+q;document.getElementById('bibleModal').classList.add('show')}
+function closeBible(){document.getElementById('bibleModal').classList.remove('show')}
+document.addEventListener('click',e=>{const r=e.target.closest('.ref');if(r){const t=r.textContent.trim();if(t)openBible(t)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBible()});
+makeStagePages();renderPeople();update();
+
 </script>
 </body>
 </html>
